@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sagec Plan Élec — V2 Ultra (Corrections)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="toolbar">
+    <div class="brand">Sagec — Plan Élec V2</div>
+    <div class="fields">
+      <label>Logement <input id="numeroLogement" placeholder="A12" /></label>
+      <label>Résidence <input id="nomResidence" placeholder="Les Tilleuls" /></label>
+      <label>Plan (PNG/JPG/PDF)
+        <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.pdf,application/pdf" />
+      </label>
+      <div id="pdfControls" style="display:none;">
+        <button id="prevPage">◀</button>
+        <span id="pageInfo">1 / 1</span>
+        <button id="nextPage">▶</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>Mode
+        <select id="mode">
+          <option value="pan">Déplacer plan</option>
+          <option value="add">Ajouter</option>
+          <option value="remove">Marquer suppression</option>
+          <option value="move">Déplacer élément</option>
+          <option value="circuit">Tracer circuit</option>
+          <option value="select">Sélectionner / Supprimer</option>
+          <option value="mask">Masque (effacer sur plan)</option>
+        </select>
+      </label>
+      <label>Élément
+        <select id="elementType">
+          <option value="prise_standard">Prise 16A</option>
+          <option value="prise_rj45">Prise RJ45</option>
+          <option value="prise_tv">Prise TV</option>
+          <option value="prise_frigo">Prise Frigo</option>
+          <option value="prise_mal">Prise MAL</option>
+          <option value="prise_lave_vaisselle">Prise LV</option>
+          <option value="prise_four">Prise Four</option>
+          <option value="prise_plaque_32a">Prise 32A (plaque)</option>
+          <option value="interrupteur">Interrupteur</option>
+          <option value="lampe">Point lumineux</option>
+        </select>
+      </label>
+      <label>Hauteur (cm)
+        <input id="heightCm" type="number" min="0" max="300" value="30" style="width:70px"/>
+      </label>
+      <label>Couleur circuit <input type="color" id="circuitColor" value="#0a7cff" /></label>
+      <label id="maskSizeWrap">Taille masque
+        <input id="maskSize" type="range" min="10" max="200" value="60"/>
+      </label>
+      <button id="undoBtn" title="Ctrl+Z">↶</button>
+      <button id="redoBtn" title="Ctrl+Y">↷</button>
+      <button id="downloadBtn">Télécharger PNG HD</button>
+    </div>
+  </div>
+
+  <div id="canvasWrap">
+    <canvas id="planCanvas"></canvas>
+    <div class="hint">
+      Molette : zoom • Clic droit / Mode “Déplacer plan” : déplacer •
+      Double-clic : terminer circuit • Suppr : supprime l’élément/circuit sélectionné •
+      Mode “Masque” : peindre en blanc pour effacer le plan d’origine
+    </div>
+  </div>
+
+  <!-- PDF.js (lib + worker) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.135/pdf.min.js"></script>
+  <script>
+    if (window['pdfjsLib']) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.135/pdf.worker.min.js';
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

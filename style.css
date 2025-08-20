@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+:root{--bg:#f1f5f9;--panel:#fff;--text:#0f172a;--muted:#64748b;--border:#cbd5e1}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--border);background:var(--panel)}
+.toolbar .brand{font-weight:700;margin-right:8px}
+.toolbar .fields{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar .fields label{display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--border);padding:6px 8px;border-radius:10px}
+.toolbar .fields input[type=text]{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.controls{margin-left:auto;display:flex;gap:8px;align-items:center}
+.controls label{display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--border);padding:6px 8px;border-radius:10px}
+.controls button{padding:8px 10px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+.controls button:hover{background:#f8fafc}
+#canvasWrap{position:relative;height:calc(100vh - 120px);padding:10px}
+#planCanvas{width:100%;height:100%;display:block;border:1px solid var(--border);background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);cursor:crosshair}
+.hint{position:absolute;bottom:16px;left:16px;background:rgba(0,0,0,.6);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px}
